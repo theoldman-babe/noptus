@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noptus - Portfolio de Dessins</title>
+    
+    <!-- Chargement de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Importation des Polices (Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Définition des nouvelles polices */
+        body {
+            font-family: 'Lato', sans-serif;
+        }
+        
+        /* Montserrat pour les titres, la navigation et les boutons */
+        h1, h2, h3, nav a, .action-button, #contact-form button {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Pour la transition des éléments hover */
+        .transition-all-ease {
+            transition: all 0.3s ease-in-out;
+        }
+        
+        /* Transition très courte pour lisser l'animation de rotation du logo */
+        #flower-logo-emoji {
+            transition: transform 0.05s linear;
+            will-change: transform; /* Indication au navigateur pour optimiser */
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-700">
+
+    <!-- ========== En-tête (Header) ========== -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                
+                <!-- Logo -->
+                <a href="#" class="flex items-center">
+                    <!-- Le logo qui va tourner -->
+                    <span id="flower-logo-emoji" class="text-3xl mr-2 flower-logo" aria-hidden="true">🌸</span>
+                    <span class="text-2xl font-bold text-gray-800" style="font-family: 'Montserrat', sans-serif;">Noptus</span>
+                </a>
+                
+                <!-- Navigation (Desktop) -->
+                <div class="hidden md:flex md:items-center md:space-x-8">
+                    <a href="#galerie" class="text-gray-600 hover:text-pink-500 transition-colors font-semibold">Galerie</a>
+                    <a href="#a-propos" class="text-gray-600 hover:text-pink-500 transition-colors font-semibold">À Propos</a>
+                    <a href="#contact" class="text-gray-600 hover:text-pink-500 transition-colors font-semibold">Contact</a>
+                </div>
+                
+                <!-- Bouton Menu (Mobile) -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-button" class="text-gray-600 hover:text-gray-800 focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Menu (Mobile) -->
+            <div id="mobile-menu" class="md:hidden hidden pb-4">
+                <a href="#galerie" class="block py-2 px-4 text-sm text-gray-600 hover:bg-gray-100 rounded transition-colors font-semibold">Galerie</a>
+                <a href="#a-propos" class="block py-2 px-4 text-sm text-gray-600 hover:bg-gray-100 rounded transition-colors font-semibold">À Propos</a>
+                <a href="#contact" class="block py-2 px-4 text-sm text-gray-600 hover:bg-gray-100 rounded transition-colors font-semibold">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ========== Section Héros ========== -->
+    <!-- Nouveau fond en dégradé, plus propre -->
+    <section id="hero-section" class="bg-gradient-to-br from-pink-50 to-purple-100 py-24 text-center">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 container-content">
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-gray-900 leading-tight animate-fade-in-up">
+                Découvrez l'univers de <span class="text-pink-600">Noptus</span>
+            </h1>
+            <p class="mt-6 text-lg text-gray-600 max-w-2xl mx-auto animate-fade-in-up delay-200">
+                Un espace dédié à la présentation de dessins, croquis et illustrations uniques et inspirantes.
+            </p>
+            <a href="#galerie" class="action-button mt-8 inline-block bg-pink-500 text-white font-bold py-3 px-8 rounded-lg shadow-md hover:bg-pink-600 transition-all-ease">
+                Voir la galerie
+            </a>
+        </div>
+    </section>
+
+    <!-- ========== Section Galerie ========== -->
+    <main id="galerie" class="py-16 sm:py-24 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-gray-900 text-center mb-12 animate-fade-in-up">
+                Galerie
+            </h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Carte Dessin 1 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden transition-all-ease hover:shadow-xl hover:scale-[1.03]">
+                    <img src="https://placehold.co/600x400/FFF0F5/333333/png?text=Dessin+1" 
+                         alt="Esquisse Botanique"
+                         class="w-full h-48 object-cover cursor-pointer"
+                         onclick="openModal(this.src, this.alt)">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Esquisse Botanique</h3>
+                        <p class="text-gray-600">Une étude détaillée d'une flore imaginaire, réalisée au crayon graphite.</p>
+                    </div>
+                </div>
+
+                <!-- Carte Dessin 2 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden transition-all-ease hover:shadow-xl hover:scale-[1.03]">
+                    <img src="https://placehold.co/600x400/F0F9FF/333333/png?text=Dessin+2" 
+                         alt="Portrait Urbain"
+                         class="w-full h-48 object-cover cursor-pointer"
+                         onclick="openModal(this.src, this.alt)">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Portrait Urbain</h3>
+                        <p class="text-gray-600">Croquis rapide d'une scène de rue, capturant le mouvement et la lumière.</p>
+                    </div>
+                </div>
+
+                <!-- Carte Dessin 3 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden transition-all-ease hover:shadow-xl hover:scale-[1.03]">
+                    <img src="https://placehold.co/600x400/FFFBEB/333333/png?text=Dessin+3" 
+                         alt="Créature Fantastique"
+                         class="w-full h-48 object-cover cursor-pointer"
+                         onclick="openModal(this.src, this.alt)">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Créature Fantastique</h3>
+                        <p class="text-gray-600">Concept art d'un gardien de la forêt, encrage et lavis.</p>
+                    </div>
+                </div>
+                
+                <!-- Carte Dessin 4 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden transition-all-ease hover:shadow-xl hover:scale-[1.03]">
+                    <img src="https://placehold.co/600x400/F3E8FF/333333/png?text=Dessin+4" 
+                         alt="Architecture Rêvée"
+                         class="w-full h-48 object-cover cursor-pointer"
+                         onclick="openModal(this.src, this.alt)">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Architecture Rêvée</h3>
+                        <p class="text-gray-600">Perspective d'un bâtiment impossible, jouant avec les formes géométriques.</p>
+                    </div>
+                </div>
+
+                <!-- Carte Dessin 5 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden transition-all-ease hover:shadow-xl hover:scale-[1.03]">
+                    <img src="https://placehold.co/600x400/ECFDF5/333333/png?text=Dessin+5" 
+                         alt="Jeu de Mains"
+                         class="w-full h-48 object-cover cursor-pointer"
+                         onclick="openModal(this.src, this.alt)">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Jeu de Mains</h3>
+                        <p class="text-gray-600">Étude anatomique des mains dans différentes poses.</p>
+                    </div>
+                </div>
+
+                <!-- Carte Dessin 6 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden transition-all-ease hover:shadow-xl hover:scale-[1.03]">
+                    <img src="https://placehold.co/600x400/FFFAEE/333333/png?text=Dessin+6" 
+                         alt="Nature Morte"
+                         class="w-full h-48 object-cover cursor-pointer"
+                         onclick="openModal(this.src, this.alt)">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Nature Morte</h3>
+                        <p class="text-gray-600">Composition classique revisitée avec des objets modernes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========== Modale d'Image ========== -->
+    <div id="image-modal" class="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-[1000] hidden" onclick="closeModal()">
+        <span class="absolute top-4 right-6 text-white text-5xl cursor-pointer">&times;</span>
+        <img id="modal-image" class="max-w-[90%] max-h-[90vh] object-contain" alt="Dessin en grand format">
+    </div>
+
+
+    <!-- ========== Section À Propos ========== -->
+    <section id="a-propos" class="bg-white py-16 sm:py-24">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6 animate-fade-in-up">À Propos de Noptus</h2>
+            <p class="text-lg text-gray-600 leading-relaxed animate-fade-in-up delay-200">
+                Noptus est né de la passion pour le trait et le papier. C'est une vitrine personnelle
+                visant à partager un voyage artistique, de la simple esquisse à l'illustration
+                complète. Chaque dessin est une histoire, une émotion capturée avec soin et dévotion.
+            </p>
+        </div>
+    </section>
+
+    <!-- ========== Section Contact ========== -->
+    <section id="contact" class="py-16 sm:py-24 bg-gray-50">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-gray-900 text-center mb-10 animate-fade-in-up">Contactez-moi</h2>
+            <p class="text-lg text-gray-600 text-center mb-8 animate-fade-in-up delay-200">
+                Intéressé(e) par une collaboration, une commande personnalisée ou une simple question ?
+                Envoyez-moi un message ci-dessous.
+            </p>
+            
+            <form id="contact-form" class="bg-white p-8 rounded-lg shadow-xl animate-fade-in-up delay-300">
+                <div class="mb-6">
+                    <label for="name" class="block text-gray-700 text-sm font-bold mb-2">Nom :</label>
+                    <input type="text" id="name" name="name" required
+                           class="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-pink-500 transition-all-ease">
+                </div>
+                <div class="mb-6">
+                    <label for="email" class="block text-gray-700 text-sm font-bold mb-2">Email :</label>
+                    <input type="email" id="email" name="email" required
+                           class="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-pink-500 transition-all-ease">
+                </div>
+                <div class="mb-8">
+                    <label for="message" class="block text-gray-700 text-sm font-bold mb-2">Message :</label>
+                    <textarea id="message" name="message" rows="6" required
+                              class="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-pink-500 transition-all-ease"></textarea>
+                </div>
+                <div class="flex items-center justify-between">
+                    <button type="submit" 
+                            class="action-button bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 px-6 rounded-lg focus:outline-none focus:shadow-outline transition-all-ease w-full">
+                        Envoyer le message
+                    </button>
+                </div>
+                <p class="text-sm text-gray-500 mt-4 text-center">
+                    (Ceci est une démo. Pour un envoi réel, un service backend ou tiers est nécessaire.)
+                </p>
+            </form>
+        </div>
+    </section>
+
+    <!-- ========== Pied de Page (Footer) ========== -->
+    <footer class="bg-gray-800 text-gray-400 py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p style="font-family: 'Lato', sans-serif;">&copy; 2025 Noptus. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- ========== Scripts ========== -->
+    <script>
+        // --- Menu Mobile ---
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            var menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('#mobile-menu a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // --- Animation du Logo Fleur (Vitesse basée sur la position de Scroll) ---
+        const flowerLogo = document.getElementById('flower-logo-emoji');
+        
+        window.addEventListener('scroll', () => {
+            // Calcule la rotation en degrés.
+            // window.scrollY est le nombre de pixels défilés depuis le haut.
+            // On multiplie par un facteur (ex: 0.5) pour ajuster la "vitesse" de rotation.
+            const rotation = window.scrollY * 0.5; 
+            
+            // Applique la transformation CSS directement
+            flowerLogo.style.transform = `rotate(${rotation}deg)`;
+            
+        }, { passive: true }); // { passive: true } améliore les performances de défilement
+
+        
+        // --- Formulaire de Contact (Simulation) ---
+        const contactForm = document.getElementById('contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault(); 
+                
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const message = document.getElementById('message').value;
+                const recipientEmail = "votre_email@example.com"; 
+
+                alert(`Message de ${name} (${email}) envoyé à ${recipientEmail} :\n"${message}"\n\n(Ceci est une simulation. Un service backend ou tiers est nécessaire pour un envoi réel.)`);
+                contactForm.reset();
+            });
+        }
+
+        // --- Modale d'image ---
+        const imageModal = document.getElementById('image-modal');
+        const modalImage = document.getElementById('modal-image');
+
+        function openModal(src, alt) {
+            modalImage.src = src;
+            modalImage.alt = alt;
+            imageModal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            imageModal.classList.add('hidden');
+        }
+
+        imageModal.addEventListener('click', (event) => {
+            if (event.target === imageModal) {
+                closeModal();
+            }
+        });
+    </script>
+
+</body>
+</html>
+
